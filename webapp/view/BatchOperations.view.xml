@@ -1,0 +1,50 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="inventorydashboard.controller.BatchOperations">
+
+  <Page title="📦 Batch Product Operations" class="sapUiResponsivePadding customPage">
+    <content>
+      <VBox class="sapUiSmallMargin sapUiResponsiveMargin customCard">
+
+        <Toolbar design="Transparent" class="customToolbar">
+          <Title text="🛠️ Batch Edit Products" level="H2" class="customTitle"/>
+          <ToolbarSpacer />
+          <Button text="Add Row" icon="sap-icon://add" press="onAddRow" type="Transparent" class="customButton"/>
+          <Button text="Delete Selected" icon="sap-icon://delete" press="onDeleteSelected" type="Reject" class="customButton"/>
+          <Button text="Submit Batch" icon="sap-icon://upload" press="onSubmitBatch" type="Emphasized" class="customButton"/>
+          <Button text="Add via Dialog" icon="sap-icon://add-activity" press="onOpenBatchDialog" type="Transparent" class="customButton"/>
+        </Toolbar>
+
+        <Panel headerText="Edit Products" class="customPanel" expandable="false">
+          <Table
+            id="batchTable"
+            items="{ProductModel>/}"
+            mode="MultiSelect"
+            growing="true"
+            growingScrollToLoad="true"
+            inset="false"
+            class="customTable">
+
+            <columns>
+              <Column><Text text="ID" /></Column>
+              <Column><Text text="Name" /></Column>
+              <Column><Text text="Price" /></Column>
+            </columns>
+
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Input value="{ProductModel>ID}" placeholder="Enter ID" class="customInput"/>
+                  <Input value="{ProductModel>Name}" placeholder="Enter Name" class="customInput"/>
+                  <Input value="{ProductModel>Price}" placeholder="Enter Price" type="Number" class="customInput"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

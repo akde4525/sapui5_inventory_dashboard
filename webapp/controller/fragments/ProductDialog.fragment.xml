@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog
+    id="productDialog"
+    title="📝 Product Details"
+    draggable="true"
+    resizable="true"
+    contentWidth="400px"
+    contentHeight="auto"
+    class="customDialog">
+
+    <VBox class="sapUiSmallMargin customDialogContent">
+      <Label text="Product ID" class="customLabel"/>
+      <Input value="{ProductModel>ID}" editable="false" class="customInput"/>
+
+      <Label text="Product Name" class="customLabel"/>
+      <Input value="{ProductModel>Name}" class="customInput"/>
+
+      <Label text="Price (₹)" class="customLabel"/>
+      <Input value="{ProductModel>Price}" type="Number" class="customInput"/>
+    </VBox>
+
+    <beginButton>
+      <Button text="💾 Save" type="Emphasized" press=".onSaveProduct" class="customButton"/>
+    </beginButton>
+    <endButton>
+      <Button text="❌ Cancel" press=".onCancelProduct" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

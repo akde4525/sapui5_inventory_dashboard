@@ -1,0 +1,132 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "inventorydashboard",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.4",
+      "toolsId": "309d93d4-38ba-4450-b6cb-eff092c055b3"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/(S(l3t1bxtkvlcn30mtnk3uupmc))/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.139.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.export": {}  
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "inventorydashboard.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "useBatch": false,
+          "defaultBindingMode": "TwoWay",
+          "disableHeadRequestForToken": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "inventorydashboard.view",
+        "async": true,
+        "viewPath": "inventorydashboard.view"
+      },
+      "routes": [
+        {
+          "name": "RouteInventory",
+          "pattern": ":?query:",
+          "target": [
+            "TargetInventory"
+          ]
+        },
+        
+{
+    "name": "RouteBatchOperations",
+    "pattern": "batch",
+    "target": ["TargetBatchOperations"]
+  }
+
+      ],
+      "targets": {
+        "TargetInventory": {
+          "id": "Inventory",
+          "name": "Inventory"
+        },
+        
+"TargetBatchOperations": {
+    "id": "BatchOperations",
+    "name": "BatchOperations"
+  }
+
+      }
+    },
+    "rootView": {
+      "viewName": "inventorydashboard.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  }
+}

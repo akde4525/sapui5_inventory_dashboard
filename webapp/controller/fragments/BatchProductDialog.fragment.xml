@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog
+    title="✨ Add Multiple Products"
+    draggable="true"
+    resizable="true"
+    class="customDialog">
+
+    <VBox class="sapUiSmallMargin customDialogContent">
+      <Label text="🔢 How many products would you like to add?" class="customLabel"/>
+      <Input id="productCountInput" type="Number" placeholder="Enter number of products" class="customInput"/>
+      <Button text="Generate Product Fields" icon="sap-icon://generate-shortcut" press="onGenerateProductFields" class="customButton"/>
+      
+      <VBox id="productInputContainer" class="sapUiSmallMarginTop"/>
+    </VBox>
+
+    <beginButton>
+      <Button text="🚀 Submit Products" type="Emphasized" press="onSubmitGeneratedProducts" class="customButton"/>
+    </beginButton>
+    <endButton>
+      <Button text="❌ Cancel" press="onCancelBatchDialog" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>
